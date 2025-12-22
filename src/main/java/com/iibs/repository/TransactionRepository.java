@@ -7,5 +7,5 @@ import com.iibs.entity.Transaction;
 
 public interface TransactionRepository {
       public int save(Transaction transaction);
-      public List<Transaction> findAll();
+      public List<Transaction> findAll(String numero);
 }

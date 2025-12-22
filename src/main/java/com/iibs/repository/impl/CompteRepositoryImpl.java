@@ -1,14 +1,13 @@
 package com.iibs.repository.impl;
 
-import java.sql.Connection;
 import java.sql.Date;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import com.iibs.core.database.Database;
 import com.iibs.entity.Compte;
@@ -54,14 +53,7 @@ public class CompteRepositoryImpl implements CompteRepository {
                   PreparedStatement ps =  this.database.getConnection().prepareStatement(sql); 
                    ResultSet rs= ps.executeQuery();
                    while (rs.next()) {
-                        Compte compte = new Compte();
-                        compte.setId(rs.getInt("id"));
-                        compte.setNumeroDeCompte(rs.getString("numero_compte"));
-                        compte.setSolde(rs.getDouble("solde"));
-                        compte.setType(TypeCompte.valueOf(rs.getString("type")));
-                        compte.setTitulaire(rs.getString("titulaire"));
-                        compte.setCreateAt(LocalDate.parse(rs.getString("create_at")));
-                        comptes.add(compte);
+                         comptes.add(mapRow(rs));
                    }
  
             } catch (SQLException e) {
@@ -69,5 +61,36 @@ public class CompteRepositoryImpl implements CompteRepository {
             }
             return comptes;
     }
+
+    @Override
+    public Optional<Compte> findByNumero(String numero) {
+           Compte compte = null;
+            try {
+                   String sql = """
+                       Select * from comptes  where numero_compte like ?
+                    """;
+                  PreparedStatement ps =  this.database.getConnection().prepareStatement(sql); 
+                  ps.setString(1,numero);
+                    ResultSet rs= ps.executeQuery();
+                   if (rs.next()) {
+                        compte  =mapRow(rs);
+                   }
+ 
+            } catch (SQLException e) {
+                System.out.println("Probleme de Connexion a la BD"+e);
+            }
+            return  Optional.ofNullable(compte);
+    }
+
+     private Compte mapRow(ResultSet rs) throws SQLException {
+                     Compte compte = new Compte();
+                        compte.setId(rs.getInt("id"));
+                        compte.setNumeroDeCompte(rs.getString("numero_compte"));
+                        compte.setSolde(rs.getDouble("solde"));
+                        compte.setType(TypeCompte.valueOf(rs.getString("type")));
+                        compte.setTitulaire(rs.getString("titulaire"));
+                        compte.setCreateAt(LocalDate.parse(rs.getString("create_at")));
+                      return compte;      
+     }
     
 }
