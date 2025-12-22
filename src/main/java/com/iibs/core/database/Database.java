@@ -1,4 +1,4 @@
-package com.iibs.core;
+package com.iibs.core.database;
 
 import java.sql.Connection;
 import java.sql.SQLException;

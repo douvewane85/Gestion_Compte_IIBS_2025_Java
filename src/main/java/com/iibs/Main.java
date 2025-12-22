@@ -2,15 +2,14 @@ package com.iibs;
 
 import java.util.List;
 import java.util.Scanner;
-
-import com.iibs.core.Database;
-import com.iibs.core.MysqlDatabase;
+import com.iibs.core.factory.DatabaseFactory;
+import com.iibs.core.factory.EntityType;
+import com.iibs.core.factory.ServiceFactory;
 import com.iibs.entity.Compte;
 import com.iibs.entity.TypeCompte;
-import com.iibs.repository.CompteRepository;
-import com.iibs.repository.impl.CompteRepositoryImpl;
 import com.iibs.services.CompteService;
-import com.iibs.services.impl.CompteServiceImpl;
+
+
 
 public class Main {
     private static Scanner scanner=new Scanner(System.in);
@@ -26,9 +25,8 @@ public class Main {
                 -Repository 
                 -Service
          */
-        Database database =new MysqlDatabase();
-        CompteRepository compteRepository=new CompteRepositoryImpl(database);
-        CompteService compteService=new CompteServiceImpl(compteRepository);
+       
+        CompteService compteService=(CompteService)ServiceFactory.createService(EntityType.Compte);
         do {
              System.out.println("1-Creer Compte");
              System.out.println("2-Lister les comptes");
@@ -46,7 +44,7 @@ public class Main {
                 break;
 
                 case 3:
-                    database.closeConnection();
+                    DatabaseFactory.createDatabase().closeConnection();
                       return;
                 default:
                     break;

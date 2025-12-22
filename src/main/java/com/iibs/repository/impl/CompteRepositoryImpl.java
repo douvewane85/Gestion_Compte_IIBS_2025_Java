@@ -10,7 +10,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.iibs.core.Database;
+import com.iibs.core.database.Database;
 import com.iibs.entity.Compte;
 import com.iibs.entity.TypeCompte;
 import com.iibs.repository.CompteRepository;
@@ -31,7 +31,6 @@ public class CompteRepositoryImpl implements CompteRepository {
                         VALUES (?, ?, ?, ?,?)
                     """;
                    PreparedStatement ps =  this.database.getConnection().prepareStatement(sql); 
-
                     ps.setString(1, compte.getNumeroDeCompte());
                     ps.setString(2, compte.getType().name());
                     ps.setDouble(3, compte.getSolde());
@@ -49,7 +48,6 @@ public class CompteRepositoryImpl implements CompteRepository {
     public List<Compte> findAll() {
            List<Compte>  comptes =new ArrayList<>();
             try {
-                 
                    String sql = """
                        Select * from comptes 
                     """;

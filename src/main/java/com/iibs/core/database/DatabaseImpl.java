@@ -1,17 +1,18 @@
-package com.iibs.core;
+package com.iibs.core.database;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class MysqlDatabase implements Database {
+public class DatabaseImpl {
+        private   final static  String url = "jdbc:mysql://localhost:8889/gestion_banque_iibs";
+        private   final static String user = "root";
+        private   final static  String password = "root";
+        private static   Connection connection=null;
+    private DatabaseImpl(){
 
-           private  String url = "jdbc:mysql://localhost:8889/gestion_banque_iibs";
-           private String user = "root";
-           private String password = "root";
-          private  Connection connection=null;
-    @Override
-    public Connection getConnection() throws SQLException {
+   }
+    public static Connection getConnection() throws SQLException {
         if (connection==null) {
               connection = DriverManager.getConnection(url, user, password);
         }
@@ -19,8 +20,8 @@ public class MysqlDatabase implements Database {
           return connection;
     }
 
-    @Override
-    public void closeConnection() {
+
+    public static void closeConnection() {
        if (connection != null) {
             try {
                 connection.close();
@@ -30,6 +31,4 @@ public class MysqlDatabase implements Database {
             }
         }
     }
-    
-   
 }
